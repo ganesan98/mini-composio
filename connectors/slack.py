@@ -1,4 +1,6 @@
 from connectors.base import BaseConnector
+from slack_sdk import WebClient
+import os
 
 
 class SlackConnector(BaseConnector):
@@ -18,10 +20,33 @@ class SlackConnector(BaseConnector):
 
         return self.actions[action](**kwargs)
 
-    def send_message(self, channel=None, message=None, **kwargs):
+    def send_message(
+        self,
+        channel=None,
+        message=None,
+        **kwargs
+    ):
+
+        token = os.getenv(
+            "SLACK_BOT_TOKEN"
+        )
+
+        if not token:
+            raise ValueError(
+                "SLACK_BOT_TOKEN not found"
+            )
+
+        client = WebClient(
+            token=token
+        )
+
+        response = client.chat_postMessage(
+            channel=channel,
+            text=message
+        )
 
         return {
-            "channel": channel,
-            "message": message,
-            "status": "sent"
+            "ok": response["ok"],
+            "channel": response["channel"],
+            "ts": response["ts"]
         }

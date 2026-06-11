@@ -6,13 +6,21 @@ registry = ConnectorRegistry()
 
 def run(tool, **kwargs):
 
-    connector_name, action = tool.split(".")
+    try:
 
-    connector = registry.get_connector(
-        connector_name
-    )
+        connector_name, action = tool.split(".")
 
-    return connector.execute(
-        action,
-        **kwargs
-    )
+        connector = registry.get_connector(
+            connector_name
+        )
+
+        return connector.execute(
+            action,
+            **kwargs
+        )
+
+    except Exception as e:
+
+        return {
+            "error": str(e)
+        }

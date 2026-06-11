@@ -1,6 +1,14 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from tool_runner import run
 
-
+print(
+    run(
+        "github.hello"
+    )
+)
 print(
     run(
         "github.list_repos",
@@ -13,11 +21,11 @@ print(
         city="Chennai"
     )
 )
-print(
+print( 
     run(
         "slack.send_message",
-        channel="general",
-        message="Hello Team"
+        channel="mini-composio-test",
+        message="Hello from Mini Composio 🚀"
     )
 )
 print(
