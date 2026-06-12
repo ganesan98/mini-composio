@@ -6,11 +6,6 @@ from tool_runner import run
 
 print(
     run(
-        "github.hello"
-    )
-)
-print(
-    run(
         "github.list_repos",
         username="ganesan98"
     )
